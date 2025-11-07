@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas 3 Juara - Website Pembelajaran</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Inter yang bersih dan mudah dibaca */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff; /* Biru langit yang sangat muda */
+        }
+        /* Kelas kustom untuk navigasi aktif */
+        .nav-link.active {
+            background-color: #3b82f6; /* Biru */
+            color: white;
+            font-weight: 600;
+        }
+        /* Sembunyikan konten section secara default */
+        .content-section {
+            display: none;
+        }
+        /* Tampilkan konten yang aktif */
+        .content-section.active {
+            display: block;
+        }
+        /* Kelas kustom untuk tab materi aktif */
+        .materi-tab.active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        /* Sembunyikan konten materi secara default */
+        .materi-content {
+            display: none;
+        }
+        /* Tampilkan konten materi yang aktif */
+        .materi-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-6 max-w-7xl">
+        
+        <!-- HEADER DAN NAVIGASI -->
+        <header class="bg-white p-4 md:p-6 rounded-2xl shadow-lg mb-6 sticky top-4 z-50">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <h1 class="text-3xl md:text-4xl font-bold text-blue-600 mb-4 md:mb-0">
+                    Kelas 3 Juara 🏆
+                </h1>
+                <nav class="flex flex-wrap justify-center gap-2 md:gap-4">
+                    <button data-target="subjects" class="nav-link active flex items-center gap-2 px-4 py-2 rounded-lg text-sm md:text-base font-medium text-gray-700 hover:bg-blue-100 transition-all">
+                        <!-- SVG Ikon Buku -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v2H6.5A2.5 2.5 0 0 1 4 19.5zM4 5A2.5 2.5 0 0 1 6.5 3H20v2H6.5A2.5 2.5 0 0 1 4 5z"/></svg>
+                        Mata Pelajaran
+                    </button>
+                    <button data-target="about" class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg text-sm md:text-base font-medium text-gray-700 hover:bg-blue-100 transition-all">
+                        <!-- SVG Ikon Info -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Tentang
+                    </button>
+                    <button data-target="admin" class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg text-sm md:text-base font-medium text-gray-700 hover:bg-blue-100 transition-all">
+                        <!-- SVG Ikon Pengaturan -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-4.44l-2 4-2-4H2L4 6l-2 4h4.44l2-4 2 4H10l-2-4 2-4zm0 18h-4.44l-2 4-2-4H2l4 6-2 4h4.44l2-4 2 4H10l-2-4 2-4zM19.94 10l-2-4-2 4h-4.44l2 4-2 4h4.44l2-4 2 4h4.44l-2-4 2-4h-4.44z"/></svg>
+                        Pengaturan Admin
+                    </button>
+                    <button data-target="help" class="nav-link flex items-center gap-2 px-4 py-2 rounded-lg text-sm md:text-base font-medium text-gray-700 hover:bg-blue-100 transition-all">
+                        <!-- SVG Ikon Bantuan -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        Bantuan
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- KONTEN UTAMA -->
+        <main id="main-content">
+
+            <!-- ======================= -->
+            <!-- Halaman Mata Pelajaran  -->
+            <!-- ======================= -->
+            <section id="content-subjects" class="content-section active">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">Halo, Murid Hebat! 👋</h2>
+                <p class="text-lg text-gray-600 mb-8">Ayo pilih pelajaran yang ingin kamu pelajari hari ini.</p>
+
+                <!-- Grid Mata Pelajaran -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Card Matematika -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                        <img src="https://placehold.co/600x400/81c7f5/333333?text=Matematika+🧮" alt="[Gambar Ilustrasi Matematika]" class="w-full h-40 object-cover rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold text-blue-700 mb-2">Matematika</h3>
+                        <p class="text-gray-600 mb-4">Belajar berhitung, perkalian, dan pembagian jadi seru!</p>
+                        <button data-target="subject-math" class="subject-button w-full bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                            Mulai Belajar
+                        </button>
+                    </div>
+
+                    <!-- Card Bahasa Indonesia -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                        <img src="https://placehold.co/600x400/f5a623/333333?text=B.+Indonesia+📖" alt="[Gambar Ilustrasi Bahasa Indonesia]" class="w-full h-40 object-cover rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold text-orange-700 mb-2">Bahasa Indonesia</h3>
+                        <p class="text-gray-600 mb-4">Membaca cerita seru, menulis, dan belajar puisi.</p>
+                        <button data-target="subject-bi" class="subject-button w-full bg-orange-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-orange-600 transition-colors">
+                            Mulai Belajar
+                        </button>
+                    </div>
+
+                    <!-- Card IPA (Sains) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                        <img src="https://placehold.co/600x400/7ed321/333333?text=IPA+(Sains)+🌱" alt="[Gambar Ilustrasi Sains]" class="w-full h-40 object-cover rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold text-green-700 mb-2">Ilmu Pengetahuan Alam</h3>
+                        <p class="text-gray-600 mb-4">Mengenal hewan, tumbuhan, dan alam sekitar kita.</p>
+                        <button data-target="subject-ipa" class="subject-button w-full bg-green-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-600 transition-colors">
+                            Mulai Belajar
+                        </button>
+                    </div>
+
+                    <!-- Card IPS (Sosial) -->
+                     <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                        <img src="https://placehold.co/600x400/d087f7/333333?text=IPS+(Sosial)+🌍" alt="[Gambar Ilustrasi IPS]" class="w-full h-40 object-cover rounded-lg mb-4">
+                        <h3 class="text-2xl font-bold text-purple-700 mb-2">Ilmu Pengetahuan Sosial</h3>
+                        <p class="text-gray-600 mb-4">Belajar tentang keluarga, lingkungan, dan peta.</p>
+                        <button data-target="subject-ips" class="subject-button w-full bg-purple-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-purple-600 transition-colors">
+                            Mulai Belajar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================== -->
+            <!-- Halaman Materi (Dinamis)        -->
+            <!-- =============================== -->
+
+            <!-- Halaman Materi Matematika -->
+            <section id="content-subject-math" class="content-section">
+                <!-- Tombol Kembali -->
+                <button class="back-to-subjects mb-6 inline-flex items-center gap-2 text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Kembali ke Mata Pelajaran
+                </button>
+                
+                <!-- Wrapper Materi (untuk scope JS) -->
+                <div class="materi-container bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold mb-6 text-blue-700">Matematika 🧮</h2>
+                    
+                    <!-- Tab untuk Format Media Berbeda -->
+                    <div class="border-b border-gray-200 mb-6">
+                        <nav class="flex flex-wrap -mb-px gap-6">
+                            <button data-materi="video" class="materi-tab active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                🎬 Video Penjelasan
+                            </button>
+                            <button data-materi="game" class="materi-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                🎮 Game Interaktif
+                            </button>
+                            <button data-materi="cerita" class="materi-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                🎵 Lagu & Cerita
+                            </button>
+                            <button data-materi="latihan" class="materi-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                ✏️ Latihan Soal
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Konten Tab Materi -->
+                    <div>
+                        <!-- Konten Video -->
+                        <div data-materi="video" class="materi-content active">
+                            <h3 class="text-xl font-semibold mb-4">Video: Asyiknya Mengalikan!</h3>
+                            <p class="text-gray-600 mb-4">Tonton video ini untuk melihat bagaimana perkalian 2x3 sama dengan 3x2!</p>
+                            <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg overflow-hidden">
+                                <img src="https://placehold.co/1600x900/a0e9ff/333333?text=Tempat+Video+Pembelajaran" alt="[Placeholder Video]" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+
+                        <!-- Konten Game -->
+                        <div data-materi="game" class="materi-content">
+                            <h3 class="text-xl font-semibold mb-4">Game: Tembak Angka Perkalian!</h3>
+                            <p class="text-gray-600 mb-4">Ayo mainkan game seru ini. Klik tombol di bawah!</p>
+                            <div class="text-center p-8 bg-green-100 rounded-lg">
+                                <span class="text-5xl mb-4 block">👾</span>
+                                <button class="bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-green-700 transition-colors">
+                                    Mulai Main Game!
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Konten Cerita -->
+                        <div data-materi="cerita" class="materi-content">
+                            <h3 class="text-xl font-semibold mb-4">Lagu: Dua Mata Saya & Perkalian</h3>
+                            <p class="text-gray-600 mb-4">Dengarkan lagu perkalian yang dibuat seperti lagu "Dua Mata Saya". Klik tombol putar di bawah ini.</p>
+                            <div class="flex items-center gap-4 bg-yellow-100 p-4 rounded-lg">
+                                <button class="bg-yellow-500 text-white p-3 rounded-full hover:bg-yellow-600 transition-colors">
+                                    <!-- SVG Ikon Play -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </button>
+                                <div>
+                                    <p class="font-semibold">Lagu Perkalian Seru</p>
+                                    <p class="text-sm text-gray-600">0:00 / 2:15</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Konten Latihan -->
+                        <div data-materi="latihan" class="materi-content">
+                            <h3 class="text-xl font-semibold mb-4">Latihan: Uji Kemampuanmu!</h3>
+                            <p class="text-gray-600 mb-4">Isi jawaban yang benar pada kotak di bawah ini.</p>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4 p-4 bg-gray-100 rounded-lg">
+                                    <label for="soal1" class="text-lg font-medium">1. 5 x 3 =</label>
+                                    <input type="text" id="soal1" class="w-20 p-2 border border-gray-300 rounded-lg text-center text-lg">
+                                </div>
+                                <div class="flex items-center gap-4 p-4 bg-gray-100 rounded-lg">
+                                    <label for="soal2" class="text-lg font-medium">2. 4 x 4 =</label>
+                                    <input type="text" id="soal2" class="w-20 p-2 border border-gray-300 rounded-lg text-center text-lg">
+                                </div>
+                                <button class="bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-600 transition-colors">
+                                    Periksa Jawaban
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Halaman Materi B. Indonesia (Placeholder) -->
+            <section id="content-subject-bi" class="content-section">
+                <button class="back-to-subjects mb-6 inline-flex items-center gap-2 text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Kembali ke Mata Pelajaran
+                </button>
+                <div class="materi-container bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold mb-6 text-orange-700">Bahasa Indonesia 📖</h2>
+                    <p class="text-gray-600">Materi Bahasa Indonesia akan segera ditambahkan di sini!</p>
+                </div>
+            </section>
+
+            <!-- Halaman Materi IPA (Placeholder) -->
+            <section id="content-subject-ipa" class="content-section">
+                <button class="back-to-subjects mb-6 inline-flex items-center gap-2 text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Kembali ke Mata Pelajaran
+                </button>
+                <div class="materi-container bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold mb-6 text-green-700">Ilmu Pengetahuan Alam 🌱</h2>
+                    <p class="text-gray-600">Materi IPA akan segera ditambahkan di sini!</p>
+                </div>
+            </section>
+
+            <!-- Halaman Materi IPS (Placeholder) -->
+            <section id="content-subject-ips" class="content-section">
+                <button class="back-to-subjects mb-6 inline-flex items-center gap-2 text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Kembali ke Mata Pelajaran
+                </button>
+                <div class="materi-container bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold mb-6 text-purple-700">Ilmu Pengetahuan Sosial 🌍</h2>
+                    <p class="text-gray-600">Materi IPS akan segera ditambahkan di sini!</p>
+                </div>
+            </section>
+
+
+            <!-- ======================= -->
+            <!-- Halaman Tentang         -->
+            <!-- ======================= -->
+            <section id="content-about" class="content-section">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold mb-6 text-blue-600">Tentang Kelas 3 Juara</h2>
+                    <img src="https://placehold.co/800x400/81c7f5/333333?text=Selamat+Datang+di+Website+Kami!" alt="[Gambar Banner Tentang]" class="w-full h-48 object-cover rounded-lg mb-6">
+                    <div class="space-y-4 text-lg text-gray-700">
+                        <p>
+                            Website "Kelas 3 Juara" ini dirancang khusus untuk kamu, murid-murid kelas 3 SD yang hebat! Website ini dibuat oleh guru-guru yang ingin proses belajarmu jadi lebih seru, berwarna, dan menyenangkan.
+                        </p>
+                        <h3 class="text-2xl font-semibold pt-4 text-gray-800">Misi Kami</h3>
+                        <p>
+                            Misi kami adalah menyediakan materi pembelajaran yang tidak hanya pintar, tapi juga asyik. Kami percaya, dengan menggabungkan video, permainan, dan cerita, kamu akan lebih mudah mengerti pelajaran dan semakin semangat untuk belajar.
+                        </p>
+                        <h3 class="text-2xl font-semibold pt-4 text-gray-800">Tim Guru</h3>
+                        <p>
+                            Website ini dikelola oleh (Nama Anda/Nama Sekolah Anda), seorang guru yang sangat peduli dengan perkembangan belajar kalian.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================= -->
+            <!-- Halaman Pengaturan Admin -->
+            <!-- ======================= -->
+            <section id="content-admin" class="content-section">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Pengaturan Admin (Untuk Guru)</h2>
+                    <p class="text-gray-600 mb-6">Halaman ini hanya untuk guru. Di sini Anda bisa mengelola materi, melihat kemajuan siswa, dan mengatur kelas.</p>
+                    
+                    <form class="space-y-6">
+                        <div>
+                            <label for="materi-title" class="block text-sm font-medium text-gray-700 mb-1">Judul Materi Baru</label>
+                            <input type="text" id="materi-title" placeholder="Contoh: Bab 5 - Energi dan Perubahannya" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label for="materi-subject" class="block text-sm font-medium text-gray-700 mb-1">Pilih Mata Pelajaran</label>
+                            <select id="materi-subject" class="w-full p-3 border border-gray-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500">
+                                <option>Matematika</option>
+                                <option>Bahasa Indonesia</option>
+                                <option>IPA (Sains)</option>
+                                <option>IPS (Sosial)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="materi-content" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Materi</label>
+                            <textarea id="materi-content" rows="4" placeholder="Tulis deskripsi singkat materi di sini..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Unggah File Materi</label>
+                            <input type="file" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors text-base">
+                                Simpan Materi Baru
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ======================= -->
+            <!-- Halaman Bantuan         -->
+            <!-- ======================= -->
+            <section id="content-help" class="content-section">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg max-w-3xl mx-auto">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Pusat Bantuan</h2>
+                    <p class="text-gray-600 mb-8 text-lg">Ada masalah atau bingung? Jangan khawatir, kami siap membantu!</p>
+                    
+                    <div class="space-y-6">
+                        <!-- FAQ Item 1 -->
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Bagaimana cara memulai pelajaran?</h3>
+                            <p class="text-gray-600">
+                                Gampang! Cukup klik tombol "Mata Pelajaran" di bagian atas. Lalu, pilih salah satu kartu pelajaran (misalnya "Matematika"). Kamu akan melihat berbagai bab dan materi di dalamnya.
+                            </p>
+                        </div>
+                        
+                        <!-- FAQ Item 2 -->
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Kenapa videonya tidak bisa diputar?</h3>
+                            <p class="text-gray-600">
+                                Pastikan koneksi internet kamu stabil, ya. Coba muat ulang (refresh) halaman website ini. Jika masih tidak bisa, minta bantuan orang tua atau guru untuk memeriksanya.
+                            </p>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Di mana saya bisa melihat nilai latihan?</h3>
+                            <p class="text-gray-600">
+                                Setelah kamu menyelesaikan "Latihan Soal", nilaimu akan langsung muncul di layar. Guru kamu juga bisa melihat nilaimu dari halaman Admin.
+                            </p>
+                        </div>
+
+                        <!-- Hubungi Kami -->
+                        <div class="pt-6 border-t border-gray-200">
+                             <h3 class="text-2xl font-semibold text-gray-800 mb-4">Masih Bingung?</h3>
+                             <p class="text-gray-600 mb-4">
+                                Jangan ragu untuk bertanya langsung kepada guru di kelas atau minta bantuan orang tuamu untuk mengirim email ke:
+                             </p>
+                             <span class="inline-block bg-blue-100 text-blue-800 font-medium py-2 px-4 rounded-lg">
+                                emailgurukamu@sekolah.id
+                             </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="text-center mt-12 py-6 border-t border-gray-200">
+            <p class="text-gray-500">
+                Dibuat dengan ❤️ oleh Guru Hebat untuk Murid-Murid Juara!
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const materiTabs = document.querySelectorAll('.materi-tab');
+            const subjectButtons = document.querySelectorAll('.subject-button');
+            const backButtons = document.querySelectorAll('.back-to-subjects');
+
+            // Fungsi untuk navigasi utama (Mata Pelajaran, Tentang, dll.)
+            function showMainContent(targetId) {
+                // Sembunyikan semua section
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Hapus kelas 'active' dari semua nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                // Tampilkan section yang dituju
+                const targetSection = document.getElementById('content-' + targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+
+                // Tambahkan kelas 'active' ke nav link yang diklik (jika itu nav link utama)
+                const activeNavLink = document.querySelector(`.nav-link[data-target='${targetId}']`);
+                if (activeNavLink) {
+                    activeNavLink.classList.add('active');
+                }
+            }
+
+            // Tambahkan event listener untuk setiap nav link
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    showMainContent(targetId);
+                });
+            });
+
+            // Tambahkan event listener untuk tombol "Mulai Belajar"
+            subjectButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault(); // Mencegah default action
+                    const targetId = this.getAttribute('data-target');
+                    showMainContent(targetId);
+                    window.scrollTo(0, 0); // Gulir ke atas halaman
+                });
+            });
+
+            // Tambahkan event listener untuk tombol "Kembali"
+            backButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showMainContent('subjects');
+                    window.scrollTo(0, 0); // Gulir ke atas halaman
+                });
+            });
+
+
+            // Set halaman default (Mata Pelajaran)
+            showMainContent('subjects');
+
+
+            // --- Fungsi untuk Tab Materi (Video, Game, dll.) ---
+            // Dibuat 'scoped' agar bisa dipakai di tiap halaman mapel
+            materiTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetMateri = this.getAttribute('data-materi');
+                    
+                    // Temukan container terdekat
+                    const container = this.closest('.materi-container');
+                    if (!container) return; // Keluar jika container tidak ditemukan
+
+                    // 1. Nonaktifkan semua tab di container ini
+                    const tabsInContainer = container.querySelectorAll('.materi-tab');
+                    tabsInContainer.forEach(t => t.classList.remove('active'));
+                    
+                    // 2. Sembunyikan semua content di container ini
+                    const contentsInContainer = container.querySelectorAll('.materi-content');
+                    contentsInContainer.forEach(c => c.classList.remove('active'));
+
+                    // 3. Aktifkan tab yang diklik
+                    this.classList.add('active');
+                    
+                    // 4. Tampilkan content yang sesuai
+                    const targetContent = container.querySelector(`.materi-content[data-materi='${targetMateri}']`);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+
+            // Set materi default untuk *setiap* container
+            const materiContainers = document.querySelectorAll('.materi-container');
+            materiContainers.forEach(container => {
+                // Nonaktifkan semua dulu
+                container.querySelectorAll('.materi-tab').forEach(t => t.classList.remove('active'));
+                container.querySelectorAll('.materi-content').forEach(c => c.classList.remove('active'));
+                
+                // Aktifkan yang pertama (video)
+                const firstTab = container.querySelector('.materi-tab[data-materi="video"]');
+                const firstContent = container.querySelector('.materi-content[data-materi="video"]');
+                
+                if (firstTab) firstTab.classList.add('active');
+                if (firstContent) firstContent.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
